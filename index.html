@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>LX ULTRA DESOFUSCADOR - TOTAL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            font-family: monospace;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .header {
+            background: rgba(10,14,27,0.9);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 2px solid #00ff00;
+        }
+        .lx-badge {
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: #0a0e27;
+            display: inline-block;
+        }
+        .subtitle {
+            color: #00ff00;
+            margin-top: 10px;
+        }
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        .panel {
+            background: rgba(10,14,23,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #00ff00;
+        }
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #00ff00;
+            flex-wrap: wrap;
+        }
+        .panel-title {
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        textarea {
+            width: 100%;
+            height: 500px;
+            background: #070b14;
+            border: 1px solid #2a2f45;
+            border-radius: 12px;
+            padding: 15px;
+            color: #e0e5ff;
+            font-family: monospace;
+            font-size: 12px;
+            resize: vertical;
+        }
+        button {
+            background: #2a2f45;
+            border: 1px solid #00ff00;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        button:hover {
+            background: #00ff00;
+            color: #0a0e27;
+        }
+        .btn-primary {
+            background: #00ff00;
+            color: #0a0e27;
+        }
+        .options {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #8b93b0;
+            font-size: 11px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: #2a2f45;
+            border-radius: 2px;
+            margin: 10px 0;
+            display: none;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #00ff00;
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c7293;
+            margin-top: 25px;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #00ff00;
+            color: #0a0e27;
+            padding: 10px 20px;
+            border-radius: 10px;
+            animation: fadeOut 2s ease forwards;
+            z-index: 1000;
+            font-weight: bold;
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            background: #0a0e27;
+            border: 2px solid #00ff00;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            z-index: 2000;
+            display: none;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #00ff00;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .stats {
+            background: #070b14;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #00ff00;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .format-badge {
+            display: inline-block;
+            background: rgba(0,255,0,0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="lx-badge">LX ULTRA DESOFUSCADOR</span>
+            <p class="subtitle">🔓 Detector TOTAL - ASCII | Octal | Hex | Unicode | Base64 | WeAreDevs | Tablas</p>
+        </div>
+
+        <div class="main-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">📝 CÓDIGO OFUSCADO</div>
+                </div>
+                <textarea id="inputCode" placeholder="Pega CUALQUIER script ofuscado aquí..."></textarea>
+                
+                <div class="options">
+                    <label class="option"><input type="checkbox" id="optOctal" checked> Octal (\102)</label>
+                    <label class="option"><input type="checkbox" id="optHex" checked> Hexadecimal (\x48)</label>
+                    <label class="option"><input type="checkbox" id="optUnicode" checked> Unicode (\u0048)</label>
+                    <label class="option"><input type="checkbox" id="optDecimal" checked> Decimal (108)</label>
+                    <label class="option"><input type="checkbox" id="optTablas" checked> Tablas {108,111}</label>
+                    <label class="option"><input type="checkbox" id="optBase64" checked> Base64</label>
+                    <label class="option"><input type="checkbox" id="optWeAre" checked> WeAreDevs especial</label>
+                    <label class="option"><input type="checkbox" id="optLimpiar" checked> Limpiar basura</label>
+                </div>
+                
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <div>
+                    <button class="btn-primary" onclick="desofuscarTotal()">🔓 DESOFUSCAR TOTAL</button>
+                    <button onclick="clearInput()">🗑️ Limpiar</button>
+                    <button onclick="loadExample()">📋 Ejemplo</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">✅ CÓDIGO LEGIBLE</div>
+                </div>
+                <textarea id="outputCode" readonly placeholder="El script desofuscado aparecerá aquí..."></textarea>
+                <div>
+                    <button onclick="copyOutput()">📋 Copiar</button>
+                    <button onclick="descargar()">💾 Descargar .lua</button>
+                </div>
+                <div id="stats" class="stats"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Soporta TODOS los formatos: Octal \000 | Hex \x00 | Unicode \u0000 | Decimal 108 | Tablas {108,111} | Base64 | WeAreDevs</p>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading">
+        <div class="spinner"></div>
+        <h3 style="color:#00ff00">Desofuscando...</h3>
+        <p style="color:#8b93b0;">Analizando múltiples formatos</p>
+    </div>
+
+    <script>
+        let stats = {
+            octal: 0, hex: 0, unicode: 0, decimal: 0, base64: 0, weare: 0, tablas: 0
+        };
+
+        function updateProgress(percent) {
+            let bar = document.getElementById('progressBar');
+            let fill = document.getElementById('progressFill');
+            bar.style.display = 'block';
+            fill.style.width = percent + '%';
+            if (percent >= 100) {
+                setTimeout(() => { bar.style.display = 'none'; }, 500);
+            }
+        }
+
+        function showToast(msg) {
+            let toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+
+        function actualizarStats() {
+            let html = '<strong>📊 CONVERSIONES REALIZADAS:</strong><br>';
+            html += '<span class="format-badge">🔢 Octal (\\000): ' + stats.octal + '</span><br>';
+            html += '<span class="format-badge">0️⃣ Hexadecimal (\\x00): ' + stats.hex + '</span><br>';
+            html += '<span class="format-badge">🌐 Unicode (\\u0000): ' + stats.unicode + '</span><br>';
+            html += '<span class="format-badge">🔢 Decimal (108): ' + stats.decimal + '</span><br>';
+            html += '<span class="format-badge">📦 Base64: ' + stats.base64 + '</span><br>';
+            html += '<span class="format-badge">🔥 WeAreDevs: ' + stats.weare + '</span><br>';
+            html += '<span class="format-badge">📋 Tablas {num}: ' + stats.tablas + '</span><br>';
+            html += '─────────────────────────<br>';
+            let total = stats.octal + stats.hex + stats.unicode + stats.decimal + stats.base64 + stats.weare + stats.tablas;
+            html += '<strong>✅ TOTAL: ' + total + ' caracteres convertidos</strong>';
+            document.getElementById('stats').innerHTML = html;
+        }
+
+        function desofuscarTotal() {
+            let code = document.getElementById('inputCode').value;
+            if (code.trim() === '') {
+                showToast('❌ Pega código primero');
+                return;
+            }
+            
+            showLoading();
+            updateProgress(10);
+            
+            stats = { octal: 0, hex: 0, unicode: 0, decimal: 0, base64: 0, weare: 0, tablas: 0 };
+            let result = code;
+            let cambios = 0;
+            
+            setTimeout(() => {
+                try {
+                    // ========== 1. EXTRAER LOADSTRING ANIDADOS ==========
+                    updateProgress(15);
+                    for (let i = 0; i < 20; i++) {
+                        let newResult = result;
+                        let match = result.match(/loadstring\(\[\[([\s\S]*?)\]\]\(\)/);
+                        if (match) newResult = match[1];
+                        match = result.match(/loadstring\("([^"]*)"\)/);
+                        if (match && match[1].length > 10) newResult = match[1];
+                        match = result.match(/load\(\[\[([\s\S]*?)\]\]/);
+                        if (match) newResult = match[1];
+                        if (newResult === result) break;
+                        result = newResult;
+                        stats.weare++;
+                    }
+                    
+                    // ========== 2. FORMATO OCTAL ==========
+                    if (document.getElementById('optOctal').checked) {
+                        updateProgress(25);
+                        let octalPattern = /\\(\d{3})/g;
+                        let octalMatch = result.match(octalPattern);
+                        if (octalMatch) stats.octal = octalMatch.length;
+                        result = result.replace(octalPattern, function(m, octal) {
+                            let num = parseInt(octal, 8);
+                            if (!isNaN(num) && num > 0) return String.fromCharCode(num);
+                            return m;
+                        });
+                    }
+                    
+                    // ========== 3. FORMATO HEXADECIMAL ==========
+                    if (document.getElementById('optHex').checked) {
+                        updateProgress(35);
+                        let hexPattern = /\\x([0-9a-fA-F]{2})/g;
+                        let hexMatch = result.match(hexPattern);
+                        if (hexMatch) stats.hex = hexMatch.length;
+                        result = result.replace(hexPattern, function(m, hex) {
+                            let num = parseInt(hex, 16);
+                            if (!isNaN(num) && num > 0) return String.fromCharCode(num);
+                            return m;
+                        });
+                    }
+                    
+                    // ========== 4. FORMATO UNICODE ==========
+                    if (document.getElementById('optUnicode').checked) {
+                        updateProgress(45);
+                        let uniPattern = /\\u([0-9a-fA-F]{4})/g;
+                        let uniMatch = result.match(uniPattern);
+                        if (uniMatch) stats.unicode = uniMatch.length;
+                        result = result.replace(uniPattern, function(m, hex) {
+                            let num = parseInt(hex, 16);
+                            if (!isNaN(num) && num > 0) return String.fromCharCode(num);
+                            return m;
+                        });
+                    }
+                    
+                    // ========== 5. TABLAS DE NÚMEROS {108,111,99} ==========
+                    if (document.getElementById('optTablas').checked) {
+                        updateProgress(55);
+                        let tablaPattern = /{(\d+(?:,\s*\d+)*)}/g;
+                        let tablaMatch = result.match(tablaPattern);
+                        if (tablaMatch) {
+                            for (let match of tablaMatch) {
+                                let numeros = match.slice(1, -1).split(',').map(n => parseInt(n.trim()));
+                                let texto = '';
+                                for (let num of numeros) {
+                                    if (!isNaN(num) && num > 0 && num < 256) {
+                                        texto += String.fromCharCode(num);
+                                        stats.tablas++;
+                                    }
+                                }
+                                if (texto.length > 0) result = result.replace(match, '"' + texto + '"');
+                            }
+                        }
+                    }
+                    
+                    // ========== 6. DECIMAL SUELTO ==========
+                    if (document.getElementById('optDecimal').checked) {
+                        updateProgress(65);
+                        let decPattern = /string\.char\((\d+)\)/g;
+                        let decMatch = result.match(decPattern);
+                        if (decMatch) stats.decimal = decMatch.length;
+                        result = result.replace(decPattern, function(m, num) {
+                            let n = parseInt(num);
+                            if (!isNaN(n) && n > 0) return '"' + String.fromCharCode(n) + '"';
+                            return m;
+                        });
+                    }
+                    
+                    // ========== 7. BASE64 ==========
+                    if (document.getElementById('optBase64').checked) {
+                        updateProgress(75);
+                        let b64Pattern = /"[A-Za-z0-9+\/=]{20,}"/g;
+                        let b64Match = result.match(b64Pattern);
+                        if (b64Match) stats.base64 = b64Match.length;
+                        result = result.replace(b64Pattern, function(match) {
+                            try {
+                                let decoded = atob(match.slice(1, -1));
+                                if (decoded.length > 0 && decoded.length < 500) {
+                                    return '"' + decoded + '"';
+                                }
+                            } catch(e) {}
+                            return match;
+                        });
+                    }
+                    
+                    // ========== 8. WeAreDevs - STRINGS ENTRE COMILLAS CON ESCAPES ==========
+                    if (document.getElementById('optWeAre').checked) {
+                        updateProgress(85);
+                        let wearePattern = /"([^"\\]*(?:\\.[^"\\]*)*)"/g;
+                        result = result.replace(wearePattern, function(match, content) {
+                            let decodificado = content.replace(/\\(\d{3})/g, function(m, oct) {
+                                let n = parseInt(oct, 8);
+                                if (!isNaN(n)) return String.fromCharCode(n);
+                                return m;
+                            });
+                            if (decodificado !== content) {
+                                stats.weare++;
+                                return '"' + decodificado + '"';
+                            }
+                            return match;
+                        });
+                    }
+                    
+                    // ========== 9. LIMPIAR CÓDIGO BASURA ==========
+                    if (document.getElementById('optLimpiar').checked) {
+                        updateProgress(95);
+                        result = result.replace(/local function \w+\(\)[\s\S]*?return[\s\S]*?end/g, '');
+                        result = result.replace(/while \w+ do[\s\S]*?end/g, '');
+                        result = result.replace(/for \w+,\w+ in ipairs\([\s\S]*?end/g, '');
+                        result = result.replace(/\n\s*\n\s*\n/g, '\n\n');
+                        result = result.replace(/;\s*;/g, ';');
+                        result = result.replace(/\s+/g, ' ');
+                        result = result.replace(/\s*(\{|\}|\(|\))\s*/g, '$1');
+                        result = formatearCodigo(result);
+                    }
+                    
+                    updateProgress(100);
+                    
+                    document.getElementById('outputCode').value = result;
+                    actualizarStats();
+                    
+                    let total = stats.octal + stats.hex + stats.unicode + stats.decimal + stats.base64 + stats.weare + stats.tablas;
+                    if (total === 0) {
+                        showToast('⚠️ No se detectaron formatos ofuscados');
+                    } else {
+                        showToast(`✅ Desofuscado: ${total} caracteres convertidos`);
+                    }
+                    hideLoading();
+                    
+                } catch(e) {
+                    showToast('❌ Error: ' + e.message);
+                    hideLoading();
+                }
+            }, 500);
+        }
+        
+        function formatearCodigo(code) {
+            let indent = 0;
+            let lines = code.split('\n');
+            let result = [];
+            for (let line of lines) {
+                let trimmed = line.trim();
+                if (trimmed === '') { result.push(''); continue; }
+                if (trimmed.match(/^end\b/) || trimmed.match(/^else\b/) || trimmed.match(/^elseif\b/)) {
+                    indent = Math.max(0, indent - 1);
+                }
+                let indentStr = '    '.repeat(Math.min(indent, 10));
+                result.push(indentStr + trimmed);
+                if (trimmed.match(/then\b/) || trimmed.match(/do\b/) || trimmed.match(/function\b/)) {
+                    indent++;
+  
